@@ -189,6 +189,7 @@ tr.forte td { color: #fff; font-weight: 600; }
 #fala h4 { font: 800 15px var(--f-d); letter-spacing: .08em; text-transform: uppercase; color: var(--y); margin-bottom: 6px; }
 #fala p { color: #eee; font-size: 18px; }
 .roteiro { display: none; }
+#zoom[hidden] { display: none; }
 #zoom { position: fixed; inset: 0; z-index: 100; background: rgba(10,8,6,.92); display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; opacity: 0; transition: opacity .25s; cursor: zoom-out; }
 #zoom.on { opacity: 1; }
 #zoom .cx { max-width: 94vw; max-height: 90vh; display: flex; }

@@ -19,6 +19,7 @@ if (mobile) html.classList.add('m');
 if (!forceDesk) MQ.addEventListener?.('change', () => location.reload());
 
 const slides = $$('.slide', stage);
+const z = $('#zoom'), cx = $('.cx', z);
 const pad = n => String(n).padStart(2, '0');
 slides.forEach(s => $$('.rv', s).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 12))));
 
@@ -107,13 +108,18 @@ if (mobile) {
     else if (k === 'Escape') { toggleInd(false); $('#fala').classList.remove('on'); }
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : html.requestFullscreen?.(); }
   });
+  let rodaT = 0;
+  addEventListener('wheel', e => {
+    if (ind.classList.contains('on') || !z.hidden || Math.abs(e.deltaY) < 20) return;
+    const t = Date.now(); if (t - rodaT < 800) return; rodaT = t;
+    (e.deltaY > 0 ? prox : ant)();
+  }, { passive: true });
   let x0 = null;
   stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) (dx < 0 ? prox : ant)(); x0 = null; });
 }
 
 /* ampliar fotos e pranchas */
-const z = $('#zoom'), cx = $('.cx', z);
 const fechar = () => { z.classList.remove('on'); setTimeout(() => { z.hidden = true; cx.innerHTML = ''; }, 250); };
 document.addEventListener('click', e => {
   if (!z.hidden) { fechar(); return; }
