@@ -227,3 +227,66 @@ html.m table { font-size: 14px; } html.m th, html.m td { padding: 8px 6px; }
 html.m .assina { flex-direction: column; align-items: flex-start; gap: 16px; }
 html.m .assina .frase { font-size: 28px; }
 html.m .luz { opacity: .6; }
+
+
+/* =========================================================================
+   R02 · 26/11/2026 · capa nova (modo cleitinho de apresentar) e Opção 1 Papa Pilhas
+   ========================================================================= */
+.capa { padding-top: 104px; }
+.capa h1 { font-size: 138px; line-height: .86; max-width: 780px; color: #fff; }
+.capa h1 span { display: block; font-size: 138px; background: linear-gradient(100deg, #ffc400 0%, #ff9a00 55%, #ff7a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.capa .lede { color: #e9e0d4; font-size: 24px; font-weight: 500; max-width: 700px; margin-top: 26px; }
+.capa .meta { margin-top: auto; }
+.capa .meta div { color: #a99d90; }
+.capa .meta b { color: #fff; }
+.c-marcas { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+.c-marcas .c-75 { height: 30px; filter: invert(1); }
+.c-marcas span { color: #8a7f73; font-size: 22px; }
+.c-marcas .c-gp { height: 42px; width: auto; }
+.c-hero { position: absolute !important; right: 88px; top: 88px; bottom: 116px; width: 620px; border-radius: 24px; overflow: hidden; background: #bebec0; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.c-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.c-hero figcaption { position: absolute; left: 16px; top: 16px; background: var(--y); color: var(--ink); font: 800 15px var(--f-d); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; }
+[data-slide="capa"] #topo .lab { visibility: hidden; }
+
+.tres.quatro { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.quatro .op h3 { font-size: 29px; }
+.quatro .op p { font-size: 15px; }
+.quatro .op small { font-size: 13px; }
+.op-nossa { box-shadow: 0 0 0 4px #fff, 0 18px 40px rgba(60,30,0,.25); }
+.op-nossa img { background: #c3c3c5; object-position: center 30%; }
+
+#papa .opt { --fw: 600px; }
+#papa .palco3d { border-radius: 18px; overflow: hidden; background: #c3c3c5; }
+#papa .palco3d > img:not(.ins2) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+#papa[data-p="1"] .m1, #papa[data-p="2"] .m2, #papa[data-p="3"] .m3 { opacity: 1 !important; transform: none !important; z-index: 1; }
+#papa .palco3d .rot { z-index: 3; }
+#papa .ins2 { position: absolute; left: 16px; top: 58px; width: 180px; height: auto; border-radius: 12px; z-index: 3; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; transform: translateY(-8px); transition: opacity .5s ease .3s, transform .5s ease .3s; pointer-events: none; }
+#papa[data-p="2"] .ins2 { opacity: 1; transform: none; pointer-events: auto; }
+#papa .chamada { position: absolute; left: 18px; bottom: 18px; max-width: 280px; z-index: 3; background: rgba(21,18,15,.86); color: #fff; font-size: 17px; line-height: 1.35; padding: 12px 16px; border-radius: 12px; border-left: 8px solid var(--o); opacity: 0; filter: blur(6px); transform: translateY(8px); transition: opacity .5s ease .25s, filter .5s ease .25s, transform .5s ease .25s; }
+#papa .chamada b { color: var(--y); }
+#papa[data-p="1"] .c1, #papa[data-p="2"] .c2, #papa[data-p="3"] .c3 { opacity: 1; filter: none; transform: none; }
+#papa .painel { display: none; }
+#papa[data-p="1"] .q1, #papa[data-p="2"] .q2, #papa[data-p="3"] .q3 { display: block; animation: entra .5s ease both; }
+#papa:not([data-p="1"]) .lede, #papa:not([data-p="1"]) .abas .dica { display: none; }
+.passos-enc { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.passos-enc li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; background: var(--card); border-radius: 14px; padding: 13px 16px; font-size: 17px; line-height: 1.4; color: var(--ink2); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 24px rgba(60,40,10,.07); }
+.passos-enc i { width: 30px; height: 30px; border-radius: 50%; background: var(--o); color: #fff; font: 800 18px/30px var(--f-d); font-style: normal; text-align: center; }
+.passos-enc b { color: var(--ink); }
+.baixar { display: flex; gap: 12px; margin: 18px 0 16px; }
+.baixar a { background: var(--ink); color: var(--y); font: 800 19px/1 var(--f-d); letter-spacing: .05em; text-transform: uppercase; padding: 15px 22px; border-radius: 99px; text-decoration: none; }
+.baixar a.sec { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.baixar a:hover { background: var(--o); color: #fff; border-color: var(--o); }
+
+html.m .capa h1, html.m .capa h1 span { font-size: 64px; }
+html.m .c-hero { position: relative !important; right: auto; top: auto; bottom: auto; width: 100%; height: 460px; margin-top: 22px; }
+html.m .c-marcas .c-gp { height: 30px; }
+html.m .tres.quatro { grid-template-columns: 1fr; }
+html.m #papa .palco3d { height: 480px; }
+html.m #papa .palco3d > img:not(.ins2) { opacity: 0; }
+html.m #papa .palco3d .m1 { opacity: 1; transform: none; }
+html.m #papa .chamada, html.m #papa .ins2 { display: none; }
+html.m #papa .painel { display: block; margin-top: 18px; }
+html.m #papa .lede { display: block; }
+html.m .baixar { flex-wrap: wrap; }
+#papa .palco3d > img.m3 { object-fit: contain; background: #ece9e4; }
+.op-nossa img { object-position: center top; }

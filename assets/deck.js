@@ -54,7 +54,8 @@ addEventListener('resize', fit); fit();
 let passo = 1;
 function setPasso(s, n) {
   passo = n;
-  s.classList.toggle('p2', n === 2);
+  if (+s.dataset.passos === 2) s.classList.toggle('p2', n === 2);
+  s.dataset.p = n;                     /* telas com 3 estados (Opção 1): mídia, chamada e painel por estado */
   $$('.abas button', s).forEach(b => b.setAttribute('aria-selected', +b.dataset.passo === n));
 }
 $$('.abas button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setPasso(b.closest('.slide'), +b.dataset.passo); }));
@@ -91,6 +92,8 @@ if (mobile) {
   if (location.hash) $(location.hash)?.scrollIntoView();
 } else {
   go(fromHash());
+  const qp = +new URLSearchParams(Q).get('passo');            /* QA: ?passo=2 abre a tela já no estado 2 */
+  if (qp && slides[cur].dataset.passos) setPasso(slides[cur], qp);
   $('.zona.ant').addEventListener('click', ant);
   $('.zona.prox').addEventListener('click', prox);
   $('#setas .a').addEventListener('click', e => { e.stopPropagation(); ant(); });
